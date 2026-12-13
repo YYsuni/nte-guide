@@ -1,0 +1,26 @@
+# 异环档案
+
+非官方《异环》国服资料站。Next.js App Router、TypeScript、Tailwind CSS、Turbopack。未配置 ESLint。
+
+## 本地运行
+
+```powershell
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3001
+```
+
+访问 http://127.0.0.1:3001 。生产验证使用 `npm run build` 和 `npm start`。
+
+## 维护资料
+
+本地静态数据截至 2026-12-13。版本日程与前瞻材料位于 src/app/data.ts，旧角色基础信息位于 src/app/characters.json。首页标题、版本文案和材料图标坐标在 src/app/page.tsx。换版本时同时核对日期、图标、角色顺序和来源链接。浏览器 localStorage 仅在同一域名和端口保留进度与收藏，清除站点数据会重置进度。
+
+- [官方 1.6 前瞻及材料图标](https://yh.wanmei.com/m/news/gamebroad/20261209/265464.html)
+- [前瞻截图与卡池日程](https://www.taptap.cn/moment/879823507813304046)
+- [妮夏和绘莉材料估算](https://www.taptap.cn/moment/879840795098614280)
+- [妮夏材料核对](https://test.oslink.io/tw/blog/guide/neverness-to-everness-nitsa-material-guide.html)
+- [旧角色与图像](https://gachage.win/zh/nte/characters/)及[突破材料](https://gachage.win/zh/nte/materials/)
+- [曳尔沐](https://ntegame.net/zh-cn/guides/elyms-build-guide/)与[EXE](https://ntegame.net/zh-cn/guides/upcoming-characters/)
+- [妮夏宣传图](https://i.playground.ru/e/pupu9haAPQYNFi7xbiyqLQ.jpeg)
+
+游戏素材归各自权利人所有。当前用于本地预览，公开发布前请核对素材授权。

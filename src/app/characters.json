@@ -1,0 +1,194 @@
+[
+  {
+    "id": "yeermu",
+    "name": "曳尔沐",
+    "en": "elyms",
+    "el": "光",
+    "role": "辅助",
+    "rank": "S"
+  },
+  {
+    "id": "exe",
+    "name": "EXE",
+    "en": "exe",
+    "el": "暗",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "requiem",
+    "name": "安魂曲",
+    "en": "安魂曲",
+    "el": "暗",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "baicang",
+    "name": "白藏",
+    "en": "白藏",
+    "el": "咒",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "canhong",
+    "name": "残虹",
+    "en": "残虹",
+    "el": "咒",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "daffodil",
+    "name": "达芙蒂尔",
+    "en": "小水仙",
+    "el": "暗",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "fadiya",
+    "name": "法帝娅",
+    "en": "法帝娅",
+    "el": "魂",
+    "role": "生存",
+    "rank": "S"
+  },
+  {
+    "id": "hathor",
+    "name": "哈索尔",
+    "en": "哈索尔",
+    "el": "相",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "jiuyuan",
+    "name": "九原",
+    "en": "九原",
+    "el": "灵",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "kaesi",
+    "name": "卡厄斯",
+    "en": "嘉豪",
+    "el": "相",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "lingke",
+    "name": "灵可",
+    "en": "灵可",
+    "el": "灵",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "mingyin-rin",
+    "name": "明音凛",
+    "en": "明音凛",
+    "el": "相",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "nanally",
+    "name": "娜娜莉",
+    "en": "娜娜莉",
+    "el": "灵",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "xiaozhi",
+    "name": "小吱",
+    "en": "小吱",
+    "el": "光",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "xun",
+    "name": "浔",
+    "en": "月退浔",
+    "el": "光",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "yiluoyi",
+    "name": "伊洛伊",
+    "en": "奥涅伊洛伊",
+    "el": "灵",
+    "role": "辅助",
+    "rank": "S"
+  },
+  {
+    "id": "zero",
+    "name": "异能者·零",
+    "en": "异能者·零",
+    "el": "光",
+    "role": "副C",
+    "rank": "S"
+  },
+  {
+    "id": "sagiri",
+    "name": "早雾",
+    "en": "早雾",
+    "el": "咒",
+    "role": "辅助",
+    "rank": "S"
+  },
+  {
+    "id": "zhenhong",
+    "name": "真红",
+    "en": "真红",
+    "el": "光",
+    "role": "主C",
+    "rank": "S"
+  },
+  {
+    "id": "adler",
+    "name": "阿德勒",
+    "en": "阿洛伊斯·v·阿德勒",
+    "el": "咒",
+    "role": "生存",
+    "rank": "A"
+  },
+  {
+    "id": "edgar",
+    "name": "埃德嘉",
+    "en": "edgar",
+    "el": "光",
+    "role": "辅助",
+    "rank": "A"
+  },
+  {
+    "id": "mint",
+    "name": "薄荷",
+    "en": "薄荷",
+    "el": "灵",
+    "role": "主C",
+    "rank": "A"
+  },
+  {
+    "id": "aurelia",
+    "name": "海月",
+    "en": "aurelia",
+    "el": "魂",
+    "role": "主C",
+    "rank": "A"
+  },
+  {
+    "id": "skia",
+    "name": "翳",
+    "en": "skia",
+    "el": "相",
+    "role": "副C",
+    "rank": "A"
+  }
+]
