@@ -56,3 +56,12 @@ id_ed25519*
 .codex/
 .agents/
 AGENTS.md
+
+# Local model previews (never publish extracted assets)
+.local-models/
+*.glb
+*.gltf
+*.ucas
+*.utoc
+*.pak
+*.uasset

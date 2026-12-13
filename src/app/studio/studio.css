@@ -1,0 +1,161 @@
+.studio {
+  --accent: #69e5ff;
+  background: radial-gradient(
+    ellipse 42% 66% at 50% 48%,
+    #344967,
+    #12203a 64%,
+    #070d19
+  );
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: hidden;
+}
+.studio:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#93caff0b 1px, transparent 1px),
+    linear-gradient(90deg, #93caff0b 1px, transparent 1px);
+  background-size: 52px 52px;
+  z-index: -1;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.studio-top,
+.identity,
+.camera,
+.modes,
+.help,
+.loading {
+  position: absolute;
+}
+.studio-top {
+  inset: 24px 4% auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.studio-top a {
+  pointer-events: auto;
+}
+.studio-top span {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  gap: 9px;
+}
+.identity {
+  top: 20%;
+  left: 7%;
+  pointer-events: none;
+}
+.identity small {
+  font: bold italic 14px Arial;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.identity h1 {
+  font-size: clamp(42px, 5vw, 80px);
+}
+.identity p {
+  color: #c0cde2;
+  margin-top: 5px;
+}
+.camera,
+.modes {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #0b1528cf;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+}
+.camera {
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.modes,
+.help,
+.loading {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.loading {
+  top: 48%;
+  white-space: normal;
+  width: min(90%, 440px);
+  text-align: center;
+}
+.modes {
+  bottom: 44px;
+}
+.studio button {
+  justify-content: center;
+  border-radius: 7px;
+  height: 40px;
+  min-width: 40px;
+}
+.modes button {
+  padding: 0 17px;
+}
+.modes button[aria-pressed="true"] {
+  color: #071322;
+  background: var(--accent);
+}
+.help {
+  bottom: 13px;
+  color: #a3b7d4;
+  font-size: 13px;
+  pointer-events: none;
+}
+@media (max-width: 780px) {
+  .identity {
+    top: 72px;
+    left: 4%;
+  }
+  .identity h1 {
+    font-size: 28px;
+    margin: 3px 0;
+  }
+  .identity small,
+  .identity p {
+    font-size: 11px;
+  }
+  .identity p:first-of-type {
+    display: none;
+  }
+  .camera {
+    top: auto;
+    bottom: 110px;
+    right: 12px;
+    flex-direction: row;
+    transform: none;
+  }
+  .help {
+    font-size: 11px;
+  }
+  .studio-top {
+    font-size: 13px;
+  }
+  .viewport {
+    inset: 60px 0 100px;
+  }
+  .camera button {
+    height: 30px;
+    min-width: 32px;
+  }
+  .camera svg {
+    width: 18px;
+  }
+}

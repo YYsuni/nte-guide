@@ -1,0 +1,7 @@
+.local-models/
+**/*.glb
+**/*.gltf
+**/*.ucas
+**/*.utoc
+**/*.pak
+**/*.uasset

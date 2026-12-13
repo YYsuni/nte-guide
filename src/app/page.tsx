@@ -27,6 +27,7 @@ import {
   type Character,
 } from "./data";
 import RedeemCodes from "./redeem-codes";
+import Drops from "./drop-guide";
 
 function Heading({ title, en }: { title: string; en: string }) {
   return (
@@ -46,7 +47,13 @@ function Materials({ c }: { c: Character }) {
         const slot = index * 8 + k;
         return (
           <div className="material" key={m.name}>
-            {index < 0 ? (
+            {index >= 0 && k === 7 ? (
+              <img
+                className="loot-icon"
+                src={index ? "/drops/hat.webp" : "/drops/heartbeat.webp"}
+                alt=""
+              />
+            ) : index < 0 ? (
               <Gem />
             ) : (
               <div
@@ -294,10 +301,16 @@ export default function Home() {
             </div>
             <Materials c={c} />
             <Source c={c} />
+            <Drops />
           </section>
           <section id="archive">
             <div className="line">
               <Heading title="角色图鉴" en="CHARACTERS" />
+              {process.env.NODE_ENV === "development" && (
+                <a className="studio-link" href="/studio">
+                  曳尔沐 · 3D 预览 <ArrowUpRight size={16} />
+                </a>
+              )}
               <label className="search">
                 <Search size={17} />
                 <input
@@ -341,7 +354,7 @@ export default function Home() {
         <p>
           异环档案　/　非官方资料站　·　2026.12.13
           <br />
-          妮夏、绘莉插画与材料图标为 AI 重绘，游戏内容以官方为准。
+          妮夏、绘莉插画与部分材料图标为 AI 重绘，游戏内容以官方为准。
         </p>
         <a
           target="_blank"
@@ -376,6 +389,12 @@ export default function Home() {
                 en={selected.rank + " / " + selected.el + " / " + selected.role}
               />
               <Materials c={selected} />
+              {process.env.NODE_ENV === "development" &&
+                selected.id === "yeermu" && (
+                  <a className="studio-link" href="/studio">
+                    打开 3D 预览 <ArrowUpRight size={16} />
+                  </a>
+                )}
               {!items(selected).length && (
                 <p>暂未收录该角色的详细材料，可前往资料来源查看。</p>
               )}

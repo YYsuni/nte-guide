@@ -808,3 +808,102 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+.loot-icon {
+  width: clamp(48px, 4.3vw, 70px);
+}
+.studio-link {
+  font-size: 14px;
+  color: var(--accent);
+  padding: 8px 14px;
+  border: 1px solid #74e5ff45;
+  border-radius: 8px;
+  background: #83dcff0a;
+}
+.panel .studio-link {
+  margin-top: 16px;
+  max-width: max-content;
+}
+.drop-guide {
+  background: #101a2b;
+  border: 1px solid var(--line);
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.drop-guide summary,
+.drop-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 18px;
+}
+.drop-guide summary::-webkit-details-marker {
+  display: none;
+}
+.drop-guide svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.drop-guide[open] > summary svg,
+.drop-grid details[open] svg {
+  transform: rotate(180deg);
+}
+.drop-guide small,
+.drop-guide p {
+  color: var(--dim);
+  font-size: 13px;
+  display: block;
+}
+.drop-guide p {
+  padding: 4px 16px 12px;
+}
+.drop-guide section {
+  padding: 10px 16px 18px;
+}
+.drop-guide h3 {
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.drop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.drop-grid > div,
+.drop-grid details {
+  border: 1px solid var(--line);
+  background: #080f1e;
+  border-radius: 9px;
+}
+.drop-grid > div {
+  cursor: default;
+}
+.drop-grid img {
+  width: 52px;
+  height: 52px;
+}
+@media (max-width: 680px) {
+  .drop-guide > summary small {
+    display: none;
+  }
+  .drop-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .drop-grid > div,
+  .drop-grid summary {
+    padding: 9px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .drop-grid img {
+    width: 36px;
+    height: 36px;
+  }
+  .drop-grid small {
+    font-size: 11px;
+  }
+}
