@@ -1,4 +1,5 @@
 "use client";
+import ItemIcon from "./item-icon";
 import { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
@@ -12,7 +13,6 @@ import {
   X,
   Flame,
   Orbit,
-  Gem,
   Radio,
   Layers3,
 } from "lucide-react";
@@ -40,42 +40,37 @@ function Heading({ title, en }: { title: string; en: string }) {
 }
 
 function Materials({ c }: { c: Character }) {
-  const index = upcoming.indexOf(c);
+  const [mode, setMode] = useState(0);
   return (
-    <div className="materials">
-      {items(c).map((m, k) => {
-        const slot = index * 8 + k;
-        return (
-          <div className="material" key={m.name}>
-            {index >= 0 && k === 7 ? (
-              <img
-                className="loot-icon"
-                src={index ? "/drops/hat.webp" : "/drops/heartbeat.webp"}
-                alt=""
-              />
-            ) : index < 0 ? (
-              <Gem />
-            ) : (
-              <div
-                className="sprite"
-                style={{
-                  backgroundPosition:
-                    ((slot % 4) * 100) / 3 +
-                    "% " +
-                    (Math.floor(slot / 4) * 100) / 3 +
-                    "%",
-                }}
-              />
-            )}
-            <div>
-              <b>{m.name}</b>
-              <small>{m.from}</small>
+    <>
+      <div className="cost-mode" role="group" aria-label="材料用量">
+        {["全部材料", "等级突破", "战斗技能"].map((name, i) => (
+          <button
+            key={name}
+            aria-pressed={mode === i}
+            onClick={() => setMode(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="materials">
+        {items(c).map((m) => {
+          const qty = [m.level + m.skill, m.level, m.skill][mode];
+          if (!qty) return null;
+          return (
+            <div className="material" key={m.name}>
+              <ItemIcon item={m} />
+              <div>
+                <b>{m.name}</b>
+                <small>{m.from}</small>
+              </div>
+              <strong>×{qty}</strong>
             </div>
-            <strong>×{m.qty}</strong>
-          </div>
-        );
-      })}
-    </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
@@ -86,14 +81,16 @@ function Source({ c }: { c: Character }) {
       <p>
         {featured
           ? "前瞻数量为社区估算，不含通用货币及经验道具。"
-          : "本站仅收录部分突破材料。"}
+          : "按突破至 80 级、战斗技能升满计算，不含货币和经验道具。"}
         以游戏内为准。
       </p>
       <a
         href={
           featured
             ? guide
-            : "https://gachage.win/zh/nte/characters/" + c.id + "/"
+            : c.name === "EXE"
+              ? "https://ntegame.net/zh-cn/guides/upcoming-characters/"
+              : "https://yuanaruru.com/nte-wiki/zh-tw/systems/progression/"
         }
         target="_blank"
         rel="noreferrer"
@@ -137,7 +134,7 @@ export default function Home() {
       );
     }
     function keys(e: KeyboardEvent) {
-      if (dialog.current?.open || e.target === search.current) return;
+      if (dialog.current?.open || e.target instanceof HTMLInputElement) return;
       if (e.key === "/") {
         e.preventDefault();
         jump("archive");
@@ -155,7 +152,12 @@ export default function Home() {
     };
   }, []);
   const results = roster.filter((person) =>
-    [person.name, person.en, person.id, ...items(person).map((m) => m.name)]
+    [
+      person.name,
+      person.en,
+      person.id,
+      ...items(person).flatMap((m) => [m.name, m.from]),
+    ]
       .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
@@ -186,7 +188,7 @@ export default function Home() {
           </nav>
           <div className="tools">
             <button
-              aria-label="搜索角色或材料"
+              aria-label="角色、材料或副本"
               onClick={() => {
                 jump("archive");
                 search.current?.focus({ preventScroll: true });
@@ -306,11 +308,6 @@ export default function Home() {
           <section id="archive">
             <div className="line">
               <Heading title="角色图鉴" en="CHARACTERS" />
-              {process.env.NODE_ENV === "development" && (
-                <a className="studio-link" href="/studio">
-                  曳尔沐 · 3D 预览 <ArrowUpRight size={16} />
-                </a>
-              )}
               <label className="search">
                 <Search size={17} />
                 <input
@@ -346,7 +343,7 @@ export default function Home() {
                 </button>
               ))}
             </div>
-            {!results.length && <p>没有找到匹配的角色或材料。</p>}
+            {!results.length && <p>没有找到匹配的角色、材料或副本。</p>}
           </section>
         </div>
       </main>
@@ -354,7 +351,15 @@ export default function Home() {
         <p>
           异环档案　/　非官方资料站　·　2026.12.13
           <br />
-          妮夏、绘莉插画与部分材料图标为 AI 重绘，游戏内容以官方为准。
+          妮夏、绘莉插画与部分材料图标为 AI 重绘，材料图标参考
+          <a
+            href="https://wiki.mysqil.com/characters/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            环世全鉴 ↗
+          </a>
+          。
         </p>
         <a
           target="_blank"
@@ -388,13 +393,7 @@ export default function Home() {
                 title={selected.name}
                 en={selected.rank + " / " + selected.el + " / " + selected.role}
               />
-              <Materials c={selected} />
-              {process.env.NODE_ENV === "development" &&
-                selected.id === "yeermu" && (
-                  <a className="studio-link" href="/studio">
-                    打开 3D 预览 <ArrowUpRight size={16} />
-                  </a>
-                )}
+              <Materials key={selected.id} c={selected} />
               {!items(selected).length && (
                 <p>暂未收录该角色的详细材料，可前往资料来源查看。</p>
               )}

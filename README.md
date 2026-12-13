@@ -25,10 +25,6 @@ npm run dev -- --hostname 127.0.0.1 --port 3001
 
 游戏素材归各自权利人所有。本站为非官方资料整理。
 
-## 本地 3D 预览
-
-在开发模式下访问 `/studio`。查看器需要 WebGL 2 和本机独立保存的 `.local-models/elyms.glb`，仓库中不包含模型。当前只支持曳尔沐静态预览，使用模拟材质与程序绘制的虹膜。鼠标拖动旋转，滚轮缩放，右键拖动平移。生产环境不提供模型和预览入口。
-
 ## 副本掉落速查
 
-`src/app/drops.json` 与 `public/drops` 收录旧工具中的 19 个关卡、25 张图标及 12 套卡带效果。心跳夜、黑帽子优先展示采集图标。套装效果以当前游戏内说明为准。
+`src/app/drops.json` 与 `public/drops` 收录旧工具中的 19 个关卡、25 张图标及 12 套卡带效果。角色养成使用[环世全鉴](https://wiki.mysqil.com/characters/)的 37 张透明图标及升级数据，并参考[异环 Wiki](https://yuanaruru.com/nte-wiki/zh-tw/systems/progression/)的材料对应关系。空心花籽与未熄的燃枝沿用 AI 示意图。套装效果以当前游戏内说明为准。

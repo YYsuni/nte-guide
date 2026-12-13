@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  outputFileTracingExcludes: { "/*": ["./.local-models/**/*"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
