@@ -13,7 +13,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3001
 
 ## 维护资料
 
-本地静态数据截至 2026-12-13。版本日程与前瞻材料位于 src/app/data.ts，旧角色基础信息位于 src/app/characters.json。首页标题、版本文案和材料图标坐标在 src/app/page.tsx。换版本时同时核对日期、图标、角色顺序和来源链接。浏览器 localStorage 仅在同一域名和端口保留进度与收藏，清除站点数据会重置进度。
+本地静态数据截至 2026-12-13。版本日程与前瞻材料位于 src/app/data.ts，旧角色基础信息位于 src/app/characters.json。首页标题、版本文案和材料图标坐标在 src/app/page.tsx。换版本时同时核对日期、图标、角色顺序和来源链接。兑换码和有效期位于 src/app/redeem-codes.tsx。妮夏和绘莉封面及 16 枚材料图标为 AI 重绘。public/loot.webp 按两位角色的材料顺序排成四列。
 
 - [官方 1.6 前瞻及材料图标](https://yh.wanmei.com/m/news/gamebroad/20261209/265464.html)
 - [前瞻截图与卡池日程](https://www.taptap.cn/moment/879823507813304046)
@@ -23,4 +23,4 @@ npm run dev -- --hostname 127.0.0.1 --port 3001
 - [曳尔沐](https://ntegame.net/zh-cn/guides/elyms-build-guide/)与[EXE](https://ntegame.net/zh-cn/guides/upcoming-characters/)
 - [妮夏宣传图](https://i.playground.ru/e/pupu9haAPQYNFi7xbiyqLQ.jpeg)
 
-游戏素材归各自权利人所有。当前用于本地预览，公开发布前请核对素材授权。
+游戏素材归各自权利人所有。本站为非官方资料整理。
