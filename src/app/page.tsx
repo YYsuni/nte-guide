@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import RedeemCodes from "./redeem-codes";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -313,6 +314,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <div className="wrap"><RedeemCodes /></div>
             <section className="wrap">
               <div className="heading">
                 <Section title="前瞻角色" sub="UPCOMING" />
@@ -426,6 +428,7 @@ export default function Home() {
         {tab === 3 && (
           <section className="wrap">
             <Section title="版本情报" sub="VERSION 1.6" />
+            <RedeemCodes archive />
             <div className="news">
               <h3>绯愿的终幕曲</h3>
               <p>
